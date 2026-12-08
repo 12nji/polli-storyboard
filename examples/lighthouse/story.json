@@ -1,0 +1,31 @@
+{
+  "idea": "a lighthouse keeper who befriends a cloud",
+  "title": "Keeper of the Cloud",
+  "style": "soft gouache illustration, muted teal and amber, overcast daylight with gentle highlights",
+  "panels": [
+    {
+      "caption": "I keep watch, and a friendly cloud drifts closer today.",
+      "prompt": "A lighthouse keeper stands on a rocky coast beside a small lighthouse, looking up at a large fluffy cloud that hovers low over the sea; wide framing includes the lighthouse base, churning waves, and the cloud filling the upper sky."
+    },
+    {
+      "caption": "We share the wind; it swirls around my lantern lens.",
+      "prompt": "The lighthouse keeper inside the lantern room window leans toward the glass, while the friendly cloud moves across the sky and its misty edges curl around the lantern lens; medium framing focuses on the keeper’s face and the lens with cloud wisps outside."
+    },
+    {
+      "caption": "Then it rains—yet my heart brightens like the beam.",
+      "prompt": "Rain falls in light streaks over the lighthouse balcony as the friendly cloud opens slightly and releases gentle rain; the lighthouse beam shines outward through the mist; close-to-medium framing shows raindrops, the keeper shielding a hand, and the beam cutting through haze."
+    },
+    {
+      "caption": "When the storm passes, the cloud waves and drifts on.",
+      "prompt": "On the lighthouse balcony at calmer weather, the cloud thins and stretches like a waving hand over the ocean, while the keeper stands relaxed and smiles; wide framing shows clear breaks in the clouds, calm water, and the lighthouse against the sky."
+    }
+  ],
+  "narration": "I keep watch, and a friendly cloud drifts closer today. We share the wind; it swirls around my lantern lens. Then it rains—yet my heart brightens like the beam. When the storm passes, the cloud waves and drifts on.",
+  "panels_files": [
+    "panel-1.png",
+    "panel-2.png",
+    "panel-3.png",
+    "panel-4.png"
+  ],
+  "narration_file": "narration.mp3"
+}
