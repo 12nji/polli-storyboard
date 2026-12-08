@@ -1,5 +1,7 @@
 # polli-storyboard
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 An [Agent Skill](https://agentskills.io) that turns one sentence into a four-panel illustrated
 micro-story: a script from a text model, consistent panels from an image model, an optional
 narrated track, and a page you can open.
@@ -55,8 +57,24 @@ at defaults, billed to your own Pollinations balance.
 
 ## Keys
 
-The script reads `POLLINATIONS_API_KEY`. If you use the `polli` CLI, `polli auth print-token`
-prints a key for the same account. Never commit a key and never paste one into an image prompt.
+Sign in once — no key to copy around:
+
+```bash
+node scripts/login.mjs        # opens the Pollinations approval page, then stores the key
+```
+
+That runs the Pollinations device flow and saves the resulting key to
+`~/.config/polli-storyboard/credentials.json` (`%APPDATA%\polli-storyboard\credentials.json` on Windows).
+`scripts/story.mjs` picks it up on its own.
+
+If you already have a key, pass it instead — `--key`, `POLLINATIONS_API_KEY`, or a stored login, in that order:
+
+```bash
+export POLLINATIONS_API_KEY=sk_...
+node scripts/story.mjs "a lighthouse keeper who befriends a cloud" --key sk_...
+```
+
+Never commit a key and never paste one into an image prompt.
 
 ## Example
 

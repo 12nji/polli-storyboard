@@ -27,8 +27,10 @@ Do not use it for a single standalone image — call the image endpoint directly
 
 ## Before you run it
 
-1. A Pollinations key in `POLLINATIONS_API_KEY`. If the user has the `polli` CLI signed in,
-   `polli auth print-token` gives one. Never commit the key, never paste it into a prompt.
+1. A signed-in Pollinations account. Run `node scripts/login.mjs` once: it opens the Pollinations
+   approval page, waits for the click, and stores the key for the script. `--key sk_...` and
+   `POLLINATIONS_API_KEY` also work when a key already exists. Never commit the key, never paste
+   it into a prompt.
 2. Node 18 or newer. The script has no dependencies.
 3. Money: one story is roughly **$0.11** at default settings (four 768x1024 images plus a short
    TTS clip). Say the estimate out loud when the user cares about cost, and pass `--dry-run`
@@ -37,7 +39,8 @@ Do not use it for a single standalone image — call the image endpoint directly
 ## Run it
 
 ```bash
-POLLINATIONS_API_KEY=sk_... node scripts/story.mjs \
+node scripts/login.mjs   # once per machine
+node scripts/story.mjs \
   "a lighthouse keeper who befriends a cloud" \
   --out out/lighthouse
 ```

@@ -4,6 +4,7 @@
 
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { loadStoredKey } from './auth.mjs'
 
 const API = 'https://gen.pollinations.ai'
 const TEXT_MODEL = process.env.STORY_TEXT_MODEL || 'openai/gpt-5.4-nano'
@@ -24,9 +25,9 @@ const forcedStyle = typeof flag('style', '') === 'string' ? String(flag('style',
 const voice = typeof flag('voice', '') === 'string' ? String(flag('voice', '')) : ''
 const dryRun = Boolean(flag('dry-run', false))
 
-const key = process.env.POLLINATIONS_API_KEY || ''
+const key = String(flag('key', '') || process.env.POLLINATIONS_API_KEY || loadStoredKey() || '').trim()
 if (!idea) fail('Give the story an idea: node scripts/story.mjs "a lighthouse keeper who befriends a cloud"')
-if (!dryRun && !key) fail('Set POLLINATIONS_API_KEY (or run with --dry-run to see the prompts for free).')
+if (!dryRun && !key) fail('Not signed in: run "node scripts/login.mjs" once, or set POLLINATIONS_API_KEY, or pass --key sk_... (--dry-run prints the prompts with no key at all).')
 
 function fail(msg) { console.error('story: ' + msg); process.exit(1) }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
